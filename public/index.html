@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SpotIt! — Multiplayer Dobble</title>
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky status bar -->
+  <header id="statusBar">
+    <div class="status-left">
+      <span class="brand">🎯 SpotIt!</span>
+      <span id="statusRound">Round 1/10</span>
+      <span id="statusConn" class="ok">Connected</span>
+    </div>
+    <div class="status-right">
+      <input id="nameInput" type="text" maxlength="16" placeholder="Your name" />
+      <button id="saveNameBtn" class="btn">Save</button>
+      <span id="scoreBadge">Score: 0</span>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="playArea" class="card">
+      <h2>Target Card</h2>
+      <div id="targetCard" class="card-grid"></div>
+
+      <h2>Your Card</h2>
+      <div id="yourCard" class="card-grid"></div>
+      <p class="hint">Tap the one symbol that matches the target.</p>
+    </section>
+
+    <aside id="sideColumn">
+      <section id="leaderboard" class="card">
+        <h2>Leaderboard</h2>
+        <ol id="lbList"></ol>
+      </section>
+
+      <section id="eventLog" class="card">
+        <h2>Game Events</h2>
+        <div id="logList" class="log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Winner modal -->
+  <div id="winnerModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="winnerTitle">Game Over</h2>
+      <p id="winnerDetails"></p>
+      <p class="restart-note">Restarting in 15 seconds…</p>
+      <button id="closeModal" class="btn">OK</button>
+    </div>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
